@@ -21,10 +21,7 @@ button{background:#facc15;font-weight:bold}
 <select id="matiere"><option>Maths</option><option>Physique</option></select>
 <label>Chapitre :</label>
 <input id="chapitre" placeholder="Ex: Dérivées, Loi d'Ohm">
-<button onclick="generer()">✨ Générer avec l'IA</button>
-<div id="resultats"></div>
-<script>
-const API_KEY = "Aiz.Ab8RN6J09ivwRAwQpi1l_RBs67HgQAYSfRW99csgl4kvnxfv2w";
+<button onclick="generer()">;
 async function generer(){
   const classe=document.getElementById('classe').value;
   const matiere=document.getElementById('matiere').value;
