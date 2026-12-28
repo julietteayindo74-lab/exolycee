@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExoLycee - Maths & Physique</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
+h1{text-align:center;color:#facc15}
+select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+button{background:#facc15;font-weight:bold}
+.card{background:white;color:black;padding:15px;border-radius:15px;margin-top:15px}
+.correction{background:#dcfce7;padding:12px;border-radius:10px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<h1>📚 ExoLycée</h1>
+<p style="text-align:center">Maths & Physique - Seconde, 1ère, Terminale C/D</p>
+<label>Classe :</label>
+<select id="classe"><option value="seconde">Seconde C/D</option><option value="premiere">Première C/D</option><option value="terminale">Terminale C/D</option></select>
+<label>Matière :</label>
+<select id="matiere"><option value="maths">Maths</option><option value="physique">Physique</option></select>
+<button onclick="afficher()">Voir les Exercices</button>
+<div id="resultats"></div>
+<script>
+const exos=[
+{classe:"seconde",matiere:"maths",titre:"Exo 1 : Equation",enonce:"Résoudre : x² - 5x + 6 = 0",corr:"Delta = 1. Solutions : x1=2 et x2=3. S = {2 ; 3}"},
+{classe:"seconde",matiere:"physique",titre:"Exo 1 : Vitesse",enonce:"Un moto parcourt 120 km en 2h. Vitesse ?",corr:"V = 120/2 = 60 km/h"},
+{classe:"premiere",matiere:"maths",titre:"Exo 1 : Dérivée",enonce:"Dériver f(x) = 3x² + 2x - 5",corr:"f'(x) = 6x + 2"},
+{classe:"premiere",matiere:"physique",titre:"Exo 1 : Loi d'Ohm",enonce:"U=12V, R=4 Ohm. Trouver I.",corr:"I = U/R = 12/4 = 3 A"},
+{classe:"terminale",matiere:"maths",titre:"Exo 1 : Suite",enonce:"U0=2, q=3. Calculer U3.",corr:"U3 = 2 x 3^3 = 54"},
+{classe:"terminale",matiere:"physique",titre:"Exo 1 : Energie",enonce:"m=2kg, v=10 m/s. Calculer Ec.",corr:"Ec = 1/2 x 2 x 100 = 100 Joules"},
+];
+function afficher(){
+let c=document.getElementById("classe").value;
+let m=document.getElementById("matiere").value;
+let zone=document.getElementById("resultats");zone.innerHTML="";
+let filtres=exos.filter(e=>e.classe==c && e.matiere==m);
+filtres.forEach((e,i)=>{zone.innerHTML+=`<div class="card"><b>${e.titre}</b><p>${e.enonce}</p><button onclick="document.getElementById('corr${i}').style.display='block'">Voir la correction</button><div class="correction" id="corr${i}">✅ ${e.corr}</div></div>`;});
+}
+afficher();
+</script>
+</body>
+</html>
