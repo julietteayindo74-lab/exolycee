@@ -7,28 +7,40 @@
 <style>
 body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
 h1{text-align:center;color:#facc15}
-select,input,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+select,input,button{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:none;font-size:16px}
 button{background:#facc15;font-weight:bold}
 .card{background:white;color:black;padding:15px;border-radius:15px;margin-top:15px;white-space:pre-wrap}
 </style>
 </head>
 <body>
-<h1>📚 ExoLycée</h1>
+<h1>🎓 ExoLycée</h1>
 <p style="text-align:center">Maths & Physique - Seconde, 1ère, Terminale C/D</p>
 <label>Classe :</label>
 <select id="classe"><option>Seconde C/D</option><option>Première C/D</option><option>Terminale C/D</option></select>
 <label>Matière :</label>
 <select id="matiere"><option>Maths</option><option>Physique</option></select>
 <label>Chapitre :</label>
-<input id="chapitre" placeholder="Ex: Dérivée, Loi d'Ohm">
+<input id="chapitre" placeholder="Ex: Dérivées, Loi d'Ohm">
 <button onclick="generer()">✨ Générer avec l'IA</button>
 <div id="resultats"></div>
 <script>
-const API_KEY = "AQ.Ab8RN6JpRgGs7RKq42rBgelta0I9MMVCBDTHSzHqn3DPCfmW_g";
+const API_KEY = "TA_CLE_ICI";AQ.Ab8RN6KOQ3J9GRN6zSctx_jsZ6-SlGtZ1slNnP_tKqwY_uCjtQ
 async function generer(){
-const classe=document.getElementById('classe').value;
-const matiere=document.getElementById('matiere').value;
-const chapitre=document.getElementById('chapitre').value || "au programme";
-const div=document.getElementById('resultats');
-div.innerHTML="<div class='card'>⏳ L'IA prépare tes exercices...</div>";
-const prompt="Tu es un prof de "+matiere+" au Togo, classe "+classe+". Donne 3 exercices sur : "+chapitre+". Programme du Togo. Pour chaque exercice : Titre, Enoncé, puis Correction détaillée
+  const classe=document.getElementById('classe').value;
+  const matiere=document.getElementById('matiere').value;
+  const chapitre=document.getElementById('chapitre').value || "au programme";
+  const div=document.getElementById('resultats');
+  div.innerHTML='<div class="card">⏳ Je prépare tes exercices...</div>';
+  const prompt="Tu es un prof de "+matiere+" au Togo, classe "+classe+". Donne 3 exercices sur "+chapitre+", Programme du Togo. Pour chaque exercice : type, énoncé, avec correction.";
+  try{
+    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const data=await res.json();
+    const texte=data.candidates[0].content.parts[0].text;
+    div.innerHTML='<div class="card">'+texte+'</div>';
+  }catch(e){
+    div.innerHTML='<div class="card">❌ Erreur : vérifie ta connexion ou ta clé API. '+e+'</div>';
+  }
+}
+</script>
+</body>
+</html>
